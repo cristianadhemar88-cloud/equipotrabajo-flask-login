@@ -2,6 +2,7 @@
 from flask import request, render_template, redirect, url_for, Blueprint
 from blueprintapp.app import db
 from blueprintapp.miembros.models import Miembro
+from flask_login import login_required
 
 
 bp_miembro = Blueprint(
@@ -13,6 +14,7 @@ bp_miembro = Blueprint(
 
 # LISTAR
 @bp_miembro.route("/")
+@login_required
 def index():
 
     miembros = Miembro.query.all()
@@ -23,6 +25,7 @@ def index():
     )
 
 @bp_miembro.route("/create", methods=['GET', 'POST'])
+@login_required
 def create():
 
     if request.method == 'GET':
@@ -46,6 +49,7 @@ def create():
 
 
 @bp_miembro.route("/edit/<int:id>", methods=['GET', 'POST'])
+@login_required
 def edit(id):
 
     miembro = Miembro.query.get_or_404(id)
@@ -68,6 +72,7 @@ def edit(id):
 
 
 @bp_miembro.route("/delete/<int:id>")
+@login_required
 def delete(id):
 
     miembro = Miembro.query.get_or_404(id)
